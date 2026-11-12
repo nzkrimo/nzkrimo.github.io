@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-  /* Layout: écran de régie — en-tête avec scène 3D de blocs, chiffres avec logos, 3 packs inclinables en 3D, étapes, commande Discord */
   :root {
     --bg: #0d0f19;
     --panel: #161927;
@@ -48,7 +47,6 @@
   p { margin: 0; }
   .ico { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
-  /* En-tête */
   .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px; }
   .hero-text { display: grid; gap: 20px; position: relative; z-index: 1; }
   .brand { font: 700 clamp(1.2rem, 3vw, 1.5rem)/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
@@ -76,7 +74,6 @@
     background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
   }
 
-  /* Chiffres */
   .stats { display: grid; gap: 16px; }
   .stats-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; }
   .section-title { font-size: clamp(1.6rem, 3.4vw, 2.1rem); text-transform: uppercase; }
@@ -97,7 +94,6 @@
   .stat .watermark { position: absolute; right: -18px; bottom: -22px; width: 120px; height: 120px; color: var(--fg); opacity: .05; pointer-events: none; }
   .stats-note { color: var(--muted); font-size: .85rem; }
 
-  /* Packs */
   .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; perspective: 1000px; }
   .pack {
     background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -147,7 +143,6 @@
   .pack.top .pick { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* Étapes */
   .steps-wrap { display: grid; gap: 20px; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
   .steps li { counter-increment: s; display: grid; gap: 6px; align-content: start; border-top: 2px solid var(--line); padding-top: 14px; }
@@ -155,7 +150,6 @@
   .steps b { font-family: var(--display); font-size: 1.05rem; }
   .steps span { color: var(--muted); font-size: .95rem; }
 
-  /* Commande */
   .order {
     display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px;
     background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 28px;
@@ -193,7 +187,7 @@
       <span class="brand">NZ Krimo <span>Collaborations</span></span>
       <span class="onair"><span class="dot" aria-hidden="true"></span>Lives &amp; vidéos sponsorisés</span>
       <h1>Augmente ton serveur <em>FiveM</em> &amp; <em>Roblox</em></h1>
-      <p>Près d'1 million de vues sur mes vidéos en 28 jours. Je stream sur ton serveur et je poste des vidéos dessus pour ramener des joueurs. Choisis ton pack et crée un ticket sur mon Discord.</p>
+      <p>Plus de 1,5 million de vues sur mes vidéos. Je stream sur ton serveur et je poste des vidéos dessus pour ramener des joueurs. Choisis ton pack et crée un ticket sur mon Discord.</p>
       <div class="games">
         <span class="game"><svg class="ico" aria-hidden="true"><use href="#i-fivem"/></svg>FiveM</span>
         <span class="game"><svg class="ico" aria-hidden="true"><use href="#i-roblox"/></svg>Roblox</span>
@@ -210,11 +204,11 @@
     <div class="big">
       <div class="stat main">
         <div class="stat-top">
-          <span class="stat-label">Vues TikTok</span>
+          <span class="stat-label">Vues</span>
           <svg class="stat-logo" aria-hidden="true"><use href="#i-tiktok"/></svg>
         </div>
-        <span class="stat-value" data-count="970" data-suffix=" K">970 K</span>
-        <span class="stat-sub">en seulement 28 jours</span>
+        <span class="stat-value" data-count="1.5" data-suffix=" M">1,5 M</span>
+        <span class="stat-sub">sur mes vidéos TikTok</span>
         <svg class="watermark" aria-hidden="true"><use href="#i-tiktok"/></svg>
       </div>
       <div class="stat">
@@ -236,7 +230,7 @@
         <svg class="watermark" aria-hidden="true"><use href="#i-discord"/></svg>
       </div>
     </div>
-    <p class="stats-note">Chiffres TikTok de fin octobre 2026.</p>
+    <p class="stats-note">Chiffres TikTok de novembre 2026.</p>
   </section>
 
   <section class="packs" aria-label="Les packs">
@@ -317,7 +311,6 @@
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Cartes des packs inclinées en 3D au survol de la souris
   if (!reduce && matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".pack").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
@@ -335,7 +328,6 @@
     });
   }
 
-  // Compteurs qui montent quand les chiffres arrivent à l'écran
   const fmt = (v, target) => target % 1 ? v.toFixed(1).replace(".", ",") : Math.round(v).toLocaleString("fr-FR").replace(/ | /g, " ");
   if (!reduce && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
@@ -354,7 +346,6 @@
     document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
   }
 
-  // Scène 3D : blocs qui flottent autour d'un écran "LIVE"
   (function () {
     const stage = document.getElementById("stage");
     if (!window.THREE || !stage) return;
@@ -374,7 +365,6 @@
 
     const world = new THREE.Group(); scene.add(world);
 
-    // Écran central avec le mot LIVE
     const cv = document.createElement("canvas"); cv.width = 512; cv.height = 320;
     const g = cv.getContext("2d");
     g.fillStyle = "#0d0f19"; g.fillRect(0, 0, 512, 320);
@@ -389,7 +379,6 @@
     );
     world.add(screen);
 
-    // Blocs autour
     const palette = [col("--accent"), col("--live"), new THREE.Color(0x2a2f4a), new THREE.Color(0xeceef7)];
     const cubes = [];
     for (let i = 0; i < 16; i++) {
